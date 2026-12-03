@@ -81,7 +81,46 @@ Please review manually.`
     }
 
     try {
+        await member.send(
+`👋 Welcome to BigShort!
 
+⚠️ IMPORTANT SECURITY NOTICE
+
+The BigShort founders and team members:
+
+- Tae (hobotae)
+- Andrew (andrew_the_coder)
+- Ilya (beatdabest)
+- Sara (sara246)
+
+will NEVER contact you privately requesting:
+
+❌ Money
+❌ Crypto transfers
+❌ Passwords
+❌ Account credentials
+❌ Subscription payments through DMs
+
+If anyone claiming to represent BigShort contacts you privately, please verify with us publicly inside the Discord server before responding.
+
+📚 Members-Only Access Guide:
+https://help.bigshort.com/en/articles/10372185-how-to-join-our-members-only-discord-channels
+
+📓 Need help?
+Visit #bigshort-tutoring.
+
+🚀 Welcome aboard and stay safe!`
+        );
+
+        console.log(`✅ Security DM sent to ${member.user.tag}`);
+
+    } catch (dmError) {
+
+        console.log(`⚠️ Could not DM ${member.user.tag}`);
+
+    }
+
+    try {
         const channel = await client.channels.fetch('1098243247584854028');
 
         // The link below is what makes Discord show the image preview card
@@ -89,9 +128,9 @@ Please review manually.`
         await channel.send(
 `👋 Hi ${member}, welcome to BigShort!
 
-⚠️ **SCAM WARNING:** Just reminding you that the BigShort team: Tae, Andrew, Sara & Ilya (or anyone affiliated with BigShort) would never DM you to solicit anything! It’s a scam!
+⚠️ **SCAM WARNING:** Just reminding you that the BigShort team: Tae, Andrew, Sara & Ilya (or anyone affiliated with BigShort) would never DM you to solicit anything! It's a scam!
 
-If you're already subscribed, you can join our Members‑Only Discord channels by following this guide:
+If you're already subscribed, you can join our Members-Only Discord channels by following this guide:
 
 https://help.bigshort.com/en/articles/10372185-how-to-join-our-members-only-discord-channels
 
@@ -130,7 +169,7 @@ client.on('guildMemberUpdate', async (oldMember, newMember) => {
             await channel.send(
 `🎉 Welcome to BigShort Premium, ${newMember}!
 
-Your subscription is now active and you now have access to our Members‑Only channels.
+Your subscription is now active and you now have access to our Members-Only channels.
 
 📊 market-chat
 🔥 spy-trades
