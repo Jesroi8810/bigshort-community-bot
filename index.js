@@ -249,6 +249,98 @@ ${message.url}`
     }
 
 });
+
+client.on('interactionCreate', async interaction => {
+
+    if (!interaction.isChatInputCommand()) return;
+
+    const fs = require('fs');
+
+    if (interaction.commandName === 'subscribe') {
+
+        const traderId =
+            interaction.options.getString('trader');
+
+        const data = JSON.parse(
+            fs.readFileSync('./subscriptions.json', 'utf8')
+        );
+
+        if (!data[traderId]) {
+            data[traderId] = [];
+        }
+
+        if (!data[traderId].includes(interaction.user.id)) {
+            data[traderId].push(interaction.user.id);
+        }
+
+        fs.writeFileSync(
+            './subscriptions.json',
+            JSON.stringify(data, null, 2)
+        );
+
+        await interaction.reply({
+            content: '✅ Subscription added.',
+            ephemeral: true
+        });
+    }
+
+    if (interaction.commandName === 'unsubscribe') {
+
+        const traderId =
+            interaction.options.getString('trader');
+
+        const data = JSON.parse(
+            fs.readFileSync('./subscriptions.json', 'utf8')
+        );
+
+        if (data[traderId]) {
+            data[traderId] =
+                data[traderId].filter(
+                    id => id !== interaction.user.id
+                );
+        }
+
+        fs.writeFileSync(
+            './subscriptions.json',
+            JSON.stringify(data, null, 2)
+        );
+
+        await interaction.reply({
+            content: '✅ Subscription removed.',
+            ephemeral: true
+        });
+    }
+
+    if (interaction.commandName === 'mysubscriptions') {
+
+        const data = JSON.parse(
+            fs.readFileSync('./subscriptions.json', 'utf8')
+        );
+
+        const subscriptions = [];
+
+        for (const traderId in data) {
+
+            if (
+                data[traderId].includes(
+                    interaction.user.id
+                )
+            ) {
+                subscriptions.push(traderId);
+            }
+        }
+
+        await interaction.reply({
+            content:
+                subscriptions.length
+                    ? `📢 Your subscriptions:\n${subscriptions.join('\n')}`
+                    : 'You are not subscribed to anyone.',
+            ephemeral: true
+        });
+    }
+
+});
+
 client.once('clientReady', async () => {
 
     console.log(`✅ Logged in as ${client.user.tag}`);
